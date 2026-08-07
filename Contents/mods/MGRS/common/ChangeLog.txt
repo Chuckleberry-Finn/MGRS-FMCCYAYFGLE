@@ -19,3 +19,7 @@ B42 Update.
 [ 3/27/26 ]
 B42.15 Json Translations.
 [ ------ ]
+
+[ 8/6/26 ]
+- Updated cell-size calculations. (BowlOfOodaLoops)
+[ ------ ]

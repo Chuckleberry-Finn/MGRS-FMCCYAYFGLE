@@ -1,16 +1,27 @@
 local util = {}
 
 function util.numToAlpha(n)
+    local negative = false
+    if n < 1 then
+        negative = true
+        n = 1 - n
+    end
+
     local looped = math.floor((n-1)/26)
     local prefix = looped>0 and string.char(looped+96) or ""
     local alpha = string.char(n-(looped*26)+96)
-    return (prefix..alpha)
+
+    local result = prefix..alpha
+    if negative then
+        result = "-"..result
+    end
+    return result
 end
 
 function util.xyToLabel(x, y)
 
-    local cellX = math.floor(x/300)+1
-    local cellY = math.floor(y/300)+1
+    local cellX = math.floor(x/256)+1
+    local cellY = math.floor(y/256)+1
 
     --      X           Y
     --1 =   Alpha       Numeric

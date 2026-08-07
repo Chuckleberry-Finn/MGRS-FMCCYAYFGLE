@@ -4,6 +4,6 @@ description=A military grid reference system so you and your friends can make ma
 poster=poster.png
 author=Chuckleberry Finn
 icon=icon.png
-versionMin=42.0
+versionMin=42.20
 require=\ChuckleberryFinnAlertSystem,\errorMagnifier,
 
