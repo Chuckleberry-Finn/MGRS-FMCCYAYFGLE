@@ -8,16 +8,19 @@ function ISWorldMap.ShowWorldMap(playerNum, centerX, centerY, zoom)
 end
 
 
-local WorldMapOptions_getVisibleOptions = WorldMapOptions.getVisibleOptions
-function WorldMapOptions:getVisibleOptions()
-    local result = WorldMapOptions_getVisibleOptions(self)
-    if self.showAllOptions then return result end
-    for i=1,self.map.mapAPI:getOptionCount() do
-        local option = self.map.mapAPI:getOptionByIndex(i-1)
-        if option:getName() == "CellGrid" then table.insert(result, option) end
+local function delayInit()
+    local WorldMapOptions_getVisibleOptions = WorldMapOptions.getVisibleOptions
+    function WorldMapOptions:getVisibleOptions()
+        local result = WorldMapOptions_getVisibleOptions(self)
+        if self.showAllOptions then return result end
+        for i=1,self.map.mapAPI:getOptionCount() do
+            local option = self.map.mapAPI:getOptionByIndex(i-1)
+            if option:getName() == "CellGrid" then table.insert(result, option) end
+        end
+        return result
     end
-    return result
 end
+Events.OnGameStart.Add(delayInit)
 
 
 local ISWorldMap_saveSettings = ISWorldMap.saveSettings

@@ -23,3 +23,7 @@ B42.15 Json Translations.
 [ 8/6/26 ]
 - Updated cell-size calculations. (BowlOfOodaLoops)
 [ ------ ]
+
+[ 11/3/26 ]
+- Fixed Cell-Grid option missing from map options when other mods override it.
+[ ------ ]
