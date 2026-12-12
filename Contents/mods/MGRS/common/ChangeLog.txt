@@ -27,3 +27,7 @@ B42.15 Json Translations.
 [ 11/3/26 ]
 - Fixed Cell-Grid option missing from map options when other mods override it.
 [ ------ ]
+
+[ 12/12/26 ]
+- Map settings now use the new mod storage API when the game provides it, existing settings carry over.
+[ ------ ]

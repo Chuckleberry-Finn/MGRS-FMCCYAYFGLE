@@ -23,13 +23,26 @@ end
 Events.OnGameStart.Add(delayInit)
 
 
+local function openReader(fileName)
+    if getModStorage then return getModStorage():reader(fileName) end
+    return getFileReader(fileName, false)
+end
+
+
+local function openWriter(fileName)
+    if getModStorage then return getModStorage():writer(fileName) end
+    return getFileWriter(fileName, true, false)
+end
+
+
 local ISWorldMap_saveSettings = ISWorldMap.saveSettings
 function ISWorldMap:saveSettings()
     if not MainScreen.instance or not MainScreen.instance.inGame then return end
 
     ISWorldMap_saveSettings(self)
 
-    local writer = getFileWriter("MGRS.ini", true, false)
+    local writer = openWriter("MGRS.ini")
+    if not writer then return end
 
     local options = {
         CellGrid = self.mapAPI:getBoolean("CellGrid")
@@ -49,16 +62,18 @@ function ISWorldMap:restoreSettings()
 
     ISWorldMap_restoreSettings(self)
 
-    local fileReader = getFileReader("MGRS.ini", true)
+    local fileReader = openReader("MGRS.ini")
     local options = {}
-    local line = fileReader:readLine()
-    while line do
-        for optionName,optionValue in string.gmatch(line, "([^=]*)=([^=]*),") do
-            options[optionName] = optionValue
+    if fileReader then
+        local line = fileReader:readLine()
+        while line do
+            for optionName,optionValue in string.gmatch(line, "([^=]*)=([^=]*),") do
+                options[optionName] = optionValue
+            end
+            line = fileReader:readLine()
         end
-        line = fileReader:readLine()
+        fileReader:close()
     end
-    fileReader:close()
 
     local cellGrid = options["CellGrid"]=="true" and true or false
     self:setShowCellGrid(cellGrid)
